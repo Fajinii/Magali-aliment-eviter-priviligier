@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommandations Alimentaires</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            padding: 15px;
+            min-width: 600px;
+            overflow-x: auto;
+        }
+
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            min-width: 580px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-content {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: flex-start;
+            min-width: 540px;
+        }
+
+        .section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .privileger-header {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+        }
+
+        .eviter-header {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+        }
+
+        .food-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .food-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            font-size: 13px;
+        }
+
+        .food-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .privileger-item {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #c3e6cb;
+        }
+
+        .eviter-item {
+            background: linear-gradient(135deg, #f8d7da, #f1c2c3);
+            border-color: #f1c2c3;
+        }
+
+        .food-emoji {
+            font-size: 16px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .food-content {
+            flex: 1;
+        }
+
+        .food-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .food-description {
+            color: #495057;
+            line-height: 1.4;
+            font-size: 12px;
+        }
+
+        .food-frequency {
+            color: #6c757d;
+            font-style: italic;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* Scrollbar styling */
+        .food-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .food-list::-webkit-scrollbar-track {
+            background: #f1f3f4;
+            border-radius: 3px;
+        }
+
+        .food-list::-webkit-scrollbar-thumb {
+            background: #bdc3c7;
+            border-radius: 3px;
+        }
+
+        .food-list::-webkit-scrollbar-thumb:hover {
+            background: #95a5a6;
+        }
+
+        /* Animations */
+        .dashboard-container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                min-width: auto;
+                padding: 10px;
+            }
+            
+            .dashboard-container {
+                min-width: auto;
+                padding: 20px;
+            }
+            
+            .dashboard-content {
+                flex-direction: column;
+                min-width: auto;
+                gap: 20px;
+            }
+            
+            .section-header {
+                font-size: 14px;
+                padding: 12px 16px;
+            }
+            
+            .food-list {
+                max-height: 400px;
+            }
+            
+            .food-item {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-content">
+            <!-- Section À Privilégier -->
+            <div class="section privileger-section">
+                <div class="section-header privileger-header">
+                    ✅ À Privilégier
+                </div>
+                
+                <div class="food-list">
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🥦</span>
+                        <div class="food-content">
+                            <div class="food-title">Légumes variés</div>
+                            <div class="food-description">brocolis, courgettes, carottes, poivrons, épinards...</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🍎</span>
+                        <div class="food-content">
+                            <div class="food-title">Fruits frais entiers</div>
+                            <div class="food-description">pomme, poire, kiwi, fruits rouges, agrumes</div>
+                            <div class="food-frequency">(2–3/jour)</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🌾</span>
+                        <div class="food-content">
+                            <div class="food-title">Céréales complètes</div>
+                            <div class="food-description">riz complet, quinoa, avoine, pain complet</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🥔</span>
+                        <div class="food-content">
+                            <div class="food-title">Féculents à IG bas</div>
+                            <div class="food-description">patate douce, lentilles, pois chiches, haricots rouges</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🍗</span>
+                        <div class="food-content">
+                            <div class="food-title">Protéines maigres</div>
+                            <div class="food-description">poulet, dinde, poisson blanc, tofu</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🐟</span>
+                        <div class="food-content">
+                            <div class="food-title">Poissons gras</div>
+                            <div class="food-description">saumon, sardine, maquereau</div>
+                            <div class="food-frequency">(2 fois/sem.)</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🫘</span>
+                        <div class="food-content">
+                            <div class="food-title">Légumineuses</div>
+                            <div class="food-description">lentilles, pois chiches, haricots secs</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🥑</span>
+                        <div class="food-content">
+                            <div class="food-title">Bons lipides</div>
+                            <div class="food-description">huile d'olive, avocat, noix, amandes, graines de lin et chia</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">🥛</span>
+                        <div class="food-content">
+                            <div class="food-title">Alternatives végétales sans sucre ajouté</div>
+                            <div class="food-description">lait/yaourt soja, amande, coco</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item privileger-item">
+                        <span class="food-emoji">💧</span>
+                        <div class="food-content">
+                            <div class="food-title">Hydratation</div>
+                            <div class="food-description">eau, infusions, eau pétillante</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section À Éviter -->
+            <div class="section eviter-section">
+                <div class="section-header eviter-header">
+                    🚫 À Éviter
+                </div>
+
+                <div class="food-list">
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🍟</span>
+                        <div class="food-content">
+                            <div class="food-title">Produits frits/panés</div>
+                            <div class="food-description">frites, nuggets, beignets</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🥤</span>
+                        <div class="food-content">
+                            <div class="food-title">Boissons sucrées</div>
+                            <div class="food-description">sodas, jus industriels</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🍞</span>
+                        <div class="food-content">
+                            <div class="food-title">Céréales raffinées</div>
+                            <div class="food-description">pain blanc, pâtes blanches, riz blanc</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🍪</span>
+                        <div class="food-content">
+                            <div class="food-title">Produits sucrés</div>
+                            <div class="food-description">pâtisseries, biscuits, bonbons, chocolat au lait</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🥓</span>
+                        <div class="food-content">
+                            <div class="food-title">Charcuterie</div>
+                            <div class="food-description">saucisson, bacon, jambon sec</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🥩</span>
+                        <div class="food-content">
+                            <div class="food-title">Viandes grasses</div>
+                            <div class="food-description">porc gras, agneau, plats en sauce</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🧀</span>
+                        <div class="food-content">
+                            <div class="food-title">Fromages gras</div>
+                            <div class="food-description">comté, brie, emmental, camembert</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🧈</span>
+                        <div class="food-content">
+                            <div class="food-title">Graisses animales</div>
+                            <div class="food-description">beurre, crème, margarines hydrogénées</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🥛</span>
+                        <div class="food-content">
+                            <div class="food-title">Produits laitiers riches</div>
+                            <div class="food-description">lait entier, mascarpone, fromages frais</div>
+                        </div>
+                    </div>
+
+                    <div class="food-item eviter-item">
+                        <span class="food-emoji">🍷</span>
+                        <div class="food-content">
+                            <div class="food-title">Alcool</div>
+                            <div class="food-description">vin, bière, spiritueux</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animation d'entrée séquentielle
+        document.addEventListener('DOMContentLoaded', function() {
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            foodItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.4s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 50 + (index * 40));
+            });
+        });
+    </script>
+</body>
+</html>
